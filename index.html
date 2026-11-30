@@ -2052,6 +2052,31 @@ height:100vh;
   width:100%;
 }
 
+/* Frame around the preset package tabs. A <fieldset> is used so the title
+   (<legend>) notches into the top border instead of needing a background
+   patch to hide the line behind it. */
+.calc-packages-frame{
+  min-width:0;
+  margin:0;
+  padding:18px 18px 22px;
+  border:1px solid rgba(224,168,95,0.3);
+  border-radius:16px;
+  background:rgba(19,17,15,0.25);
+}
+
+.calc-packages-title{
+  margin:0 auto;
+  padding:0 12px;
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:11px;
+  line-height:1.2;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--brass-bright);
+  text-align:center;
+}
+
 /* Collapsed = a small round "+" chip matching the package chips' dark/
    brass styling; hovering (or keyboard focus) morphs it into a square
    card sized to match the package chips themselves — moving the mouse
@@ -2137,7 +2162,7 @@ height:100vh;
   }
   .calc-pkg-note{
     position:absolute;
-    top:50%;
+    top:calc(50% + 4px); /* centres the + chip on the tabs, allowing for the frame title above them */
     left:100%;
     transform:translateY(-50%);
     margin:0 0 0 10px;
@@ -2499,6 +2524,7 @@ height:100vh;
 @media (max-width:540px){
   .calc-toggle-btn{padding:9px 22px;}
   .calc-packages{gap:8px; flex:1 1 100%;}
+  .calc-packages-frame{padding:16px 12px 18px;}
   .calc-pkg{min-width:0; flex:1 1 calc(50% - 8px); padding:12px 10px;}
 }
 
@@ -7741,6 +7767,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
     <div class="calc-packages-row reveal">
+      <fieldset class="calc-packages-frame">
+        <legend class="calc-packages-title">Preset Packages</legend>
       <div class="calc-packages">
         <button class="calc-pkg" data-count="25" type="button">
           <span class="calc-pkg-icon size-1">
@@ -7803,6 +7831,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </span>
         </button>
       </div>
+      </fieldset>
 <button type="button" class="calc-pkg-note" id="calcPkgNote" aria-label="Need higher volumes? Click to jump to booking and start your event details.">
         <span class="calc-pkg-note-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
