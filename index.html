@@ -3552,6 +3552,34 @@ height:100vh;
   pointer-events: none;
 }
 
+/* Attention pulse for the Servings field. Added by the "+ Need higher
+   volumes?" chip in Packages after it jumps to Booking, so visitors can see
+   exactly where to type their number. Pulses twice, then clears. */
+@keyframes servingsPulse{
+  0%{
+    border-color:var(--brass);
+    box-shadow:0 0 0 0 rgba(224,168,95,0.8), 0 0 0 0 rgba(224,168,95,0.35);
+  }
+  70%{
+    border-color:var(--brass);
+    box-shadow:0 0 0 10px rgba(224,168,95,0), 0 0 18px 4px rgba(224,168,95,0.3);
+  }
+  100%{
+    border-color:var(--brass);
+    box-shadow:0 0 0 0 rgba(224,168,95,0), 0 0 0 0 rgba(224,168,95,0);
+  }
+}
+.form-group input#guestCount.is-pulsing{
+  border-color:var(--brass);
+  animation:servingsPulse 0.5s ease-out 2;
+}
+@media (prefers-reduced-motion: reduce){
+  .form-group input#guestCount.is-pulsing{
+    animation:none;
+    box-shadow:0 0 0 3px rgba(224,168,95,0.45);
+  }
+}
+
 /* ===============================
    SELECT
 ================================= */
@@ -8500,15 +8528,67 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener('load', syncNoteSize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNoteSize);
 
+  // Waits for the page's smooth scroll to stop moving (or a safety timeout),
+  // then calls back. Used so we measure the Servings field's position only
+  // once the jump down to Booking has actually landed.
+  function whenScrollSettled(cb){
+    let last = window.scrollY;
+    let stableFrames = 0;
+    const started = performance.now();
+    (function check(){
+      const y = window.scrollY;
+      stableFrames = Math.abs(y - last) < 0.5 ? stableFrames + 1 : 0;
+      last = y;
+      if (stableFrames >= 8 || performance.now() - started > 2000) return cb();
+      requestAnimationFrame(check);
+    })();
+  }
+
+  // Pulses the Servings field in the booking Event tab so visitors know
+  // where to enter a higher volume. Scrolls it into view first if the
+  // jump left it near or past the edge of the screen.
+  function pulseServingsField(){
+    const field = document.getElementById('guestCount');
+    if (!field) return;
+
+    whenScrollSettled(() => {
+      const r = field.getBoundingClientRect();
+      const margin = 90;
+      const offscreen = r.top < margin || r.bottom > window.innerHeight - margin;
+      if (offscreen) field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      setTimeout(() => {
+        field.classList.remove('is-pulsing');
+        void field.offsetWidth; // restart the animation if it was already running
+        field.classList.add('is-pulsing');
+
+        const clear = () => {
+          field.classList.remove('is-pulsing');
+          field.removeEventListener('animationend', onEnd);
+          field.removeEventListener('focus', clear);
+          field.removeEventListener('pointerdown', clear);
+          clearTimeout(fallback);
+        };
+        const onEnd = (ev) => { if (ev.animationName === 'servingsPulse') clear(); };
+        field.addEventListener('animationend', onEnd);
+        field.addEventListener('focus', clear);       // stop as soon as they use it
+        field.addEventListener('pointerdown', clear);
+        const fallback = setTimeout(clear, 3000);     // reduced-motion / safety net
+      }, offscreen ? 600 : 250);
+    });
+  }
+
   note.addEventListener('click', (e) => {
     e.stopPropagation();
     bookSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     // Switch the booking wizard to the Event tab (index 1) once the
     // scroll has had a moment to land — goToWizardPage is exposed by
-    // the booking wizard script further down the page.
+    // the booking wizard script further down the page. Then pulse the
+    // Servings field so visitors can see where to type their number.
     setTimeout(() => {
       if (typeof window.goToWizardPage === 'function') window.goToWizardPage(1);
+      pulseServingsField();
     }, 550);
   });
 });
