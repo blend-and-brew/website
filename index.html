@@ -6264,7 +6264,9 @@ void main() {
 // until it has swept the whole banner. The banner's overflow:hidden (and
 // rounded corners) crops it to the frame. Positions use offset* values —
 // local layout units — so they stay correct under the page's desktop zoom.
-function sendBannerPulse(banner, iconEl, color){
+function sendBannerPulse(banner, iconEl, color, strength, thick){
+  const k = strength || 1;   // 1 = normal; >1 = more intense (alpha is scaled, capped at 1)
+  const a = v => Math.min(1, v * k);
   if (!banner || !iconEl || !iconEl.animate) return;
   banner = banner.closest('.gallery-actions') || banner;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -6279,9 +6281,14 @@ function sendBannerPulse(banner, iconEl, color){
     'position:absolute;z-index:0;pointer-events:none;border-radius:50%;' +
     'left:' + (cx - r) + 'px;top:' + (cy - r) + 'px;width:' + (r * 2) + 'px;height:' + (r * 2) + 'px;' +
     'background:radial-gradient(circle closest-side,' +
-      hexToRgba(color, 0) + ' 0%,' + hexToRgba(color, 0) + ' 8%,' +
-      hexToRgba(color, 0.02) + ' 40%,' + hexToRgba(color, 0.05) + ' 70%,' +
-      hexToRgba(color, 0.095) + ' 92%,' + hexToRgba(color, 0) + ' 100%);';
+      (thick
+        // thick wave: the glow starts much further in, so the band is ~3x wider
+        ? hexToRgba(color, 0) + ' 0%,' + hexToRgba(color, 0) + ' 8%,' +
+          hexToRgba(color, a(0.03)) + ' 28%,' + hexToRgba(color, a(0.065)) + ' 55%,' +
+          hexToRgba(color, a(0.095)) + ' 80%,' + hexToRgba(color, a(0.095)) + ' 92%,' + hexToRgba(color, 0) + ' 100%);'
+        : hexToRgba(color, 0) + ' 0%,' + hexToRgba(color, 0) + ' 8%,' +
+          hexToRgba(color, a(0.02)) + ' 40%,' + hexToRgba(color, a(0.05)) + ' 70%,' +
+          hexToRgba(color, a(0.095)) + ' 92%,' + hexToRgba(color, 0) + ' 100%);');
   banner.appendChild(pulse);
 
   const anim = pulse.animate(
@@ -11548,7 +11555,8 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script>
-/* Review stars: Mexican wave on hover/tap, last star jumps and jiggles.
+/* Review stars: Mexican wave on hover/tap, last star jumps and jiggles,
+   and a brass wave ripples out from the Leave a review button as it lands.
    One delegated listener, so it also works on the carousel's cloned pages. */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11577,6 +11585,19 @@ if ('serviceWorker' in navigator) {
     var svg = e.target;
     if (!svg.matches || !svg.matches('.review-bar-stars svg:last-child')) return;
     done(svg.parentNode);
+  });
+  /* When the last star LANDS (the squash at 32% of its 1.5s finale, ~480ms
+     after it starts), send a stronger, thicker brass wave from the Leave a
+     review button across the whole bar. */
+  document.addEventListener('animationstart', function(e){
+    var svg = e.target;
+    if (!svg.matches || !svg.matches('.review-bar-stars svg:last-child')) return;
+    var bar = svg.closest('.review-bar');
+    var btn = bar && bar.querySelector('.js-review-link');
+    if (!btn || typeof sendBannerPulse !== 'function') return;
+    setTimeout(function(){
+      sendBannerPulse(bar, btn, '#C68A45', 2.5, true);
+    }, 480);
   });
 })();
 </script>
