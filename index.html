@@ -2889,6 +2889,122 @@ height:100vh;
   position:relative;
 }
 
+/* ============ CART POP-OUT CARDS — POLISH ============
+   Layered on top of the base .cart-side / .cart-mobile rules above.
+   Geometry (position, width, grid slot) is untouched so the connector
+   line still lands on the card edge exactly as before. */
+.cart-side,
+.cart-mobile{
+  background:linear-gradient(165deg, #FBF8F2 0%, var(--cream-dim) 100%);
+  border:1px solid rgba(198,138,69,0.28);
+  border-radius:18px;
+  padding:0;
+  overflow:hidden;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.7) inset,
+    0 14px 32px -12px rgba(20,18,16,0.28),
+    0 4px 10px -4px rgba(20,18,16,0.10);
+  transition:opacity .4s ease, transform .45s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+}
+.cart-side.active,
+.cart-mobile.active{
+  border-color:rgba(198,138,69,0.7);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.7) inset,
+    0 22px 44px -16px rgba(20,18,16,0.34),
+    0 0 0 4px rgba(198,138,69,0.10);
+}
+.cart-side.active{padding-bottom:22px;}
+.cart-mobile.active{padding:0 0 22px;max-height:760px;}
+/* brass accent strip across the top */
+.cart-side::before,
+.cart-mobile::before{
+  content:'';
+  display:block;
+  height:3px;
+  background:linear-gradient(90deg, var(--brass-deep), var(--brass-bright), var(--brass-deep));
+}
+/* photo sits inset from the card edges with an open, divider-free look */
+.cart-side .cart-card-img,
+.cart-mobile .cart-card-img{
+  width:calc(100% - 44px);
+  border-radius:10px;
+  margin:20px 22px 16px;
+  max-height:190px;
+  object-fit:cover;
+  object-position:center;
+  border:0;
+}
+.cart-side h3,
+.cart-mobile h3{
+  font-size:18px;
+  line-height:1.25;
+  letter-spacing:-0.005em;
+  margin:0 22px 8px;
+  padding-bottom:10px;
+  position:relative;
+}
+.cart-side h3.one-line,
+.cart-mobile h3.one-line{white-space:nowrap;}
+.cart-side h3::after,
+.cart-mobile h3::after{
+  content:'';
+  position:absolute;
+  left:0; bottom:0;
+  width:28px; height:2px;
+  border-radius:2px;
+  background:var(--brass);
+}
+.cart-side .info-desc,
+.cart-mobile .info-desc{
+  margin:0 22px 14px;
+}
+.cart-side .cart-check-list,
+.cart-mobile .cart-check-list{
+  margin:0 22px;
+  gap:10px;
+}
+.cart-side .cart-check-list li,
+.cart-mobile .cart-check-list li{
+  align-items:flex-start;
+  line-height:1.45;
+  font-size:13px;
+  color:var(--ink);
+}
+/* filled brass tick badges instead of thin outlines */
+.cart-side .cart-check-list li .check,
+.cart-mobile .cart-check-list li .check{
+  margin-top:1px;
+  background:var(--brass);
+  border-color:var(--brass);
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(198,138,69,0.16);
+}
+.cart-side .cart-check-list li .check svg,
+.cart-mobile .cart-check-list li .check svg{
+  stroke:currentColor;
+}
+/* points ease in one after another each time a card opens */
+@media (prefers-reduced-motion:no-preference){
+  .cart-side.active .cart-check-list li,
+  .cart-mobile.active .cart-check-list li{
+    opacity:0;
+    animation:cartPointIn .5s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .cart-side.active .cart-check-list li:nth-child(1),
+  .cart-mobile.active .cart-check-list li:nth-child(1){animation-delay:.18s;}
+  .cart-side.active .cart-check-list li:nth-child(2),
+  .cart-mobile.active .cart-check-list li:nth-child(2){animation-delay:.28s;}
+  .cart-side.active .cart-check-list li:nth-child(3),
+  .cart-mobile.active .cart-check-list li:nth-child(3){animation-delay:.38s;}
+  .cart-side.active .cart-check-list li:nth-child(n+4),
+  .cart-mobile.active .cart-check-list li:nth-child(n+4){animation-delay:.48s;}
+}
+@keyframes cartPointIn{
+  from{opacity:0;transform:translateY(6px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
 @media (max-width:900px){
   .cart-stage{grid-template-columns:1fr;max-width:640px;}
   .cart-side{display:none;}
@@ -2969,9 +3085,10 @@ height:100vh;
 
 .drinks-menu-inner{
   position:relative;
-  max-width:940px;
+  max-width:none; /* desktop: match the Gallery and Cart pages, which fill the full .wrap width */
+  width:100%;
   margin:0 auto;
-  padding:0 48px;
+  padding:0;
 }
 
 @media (max-width:640px){
@@ -6471,6 +6588,7 @@ document.addEventListener("DOMContentLoaded", () => {
 const cartData = {
   machine: {
     title: "La Carimali Nimble 2",
+    oneLine: true,
     image: "images/CoffeeMachine3_Image.webp",
     points: [
       "Continuous output under peak demand",
@@ -6564,7 +6682,19 @@ const cartData = {
     } else {
       imgEl.style.display = 'none';
     }
-    container.querySelector('.info-title').textContent = data.title;
+    const titleEl = container.querySelector('.info-title');
+    titleEl.textContent = data.title;
+    // Titles flagged oneLine stay on a single line: shrink the font only as
+    // far as needed to fit the card, never wrap.
+    titleEl.classList.toggle('one-line', !!data.oneLine);
+    titleEl.style.fontSize = '';
+    if (data.oneLine && titleEl.clientWidth > 0){
+      let size = parseFloat(getComputedStyle(titleEl).fontSize);
+      while (titleEl.scrollWidth > titleEl.clientWidth && size > 12){
+        size -= 0.5;
+        titleEl.style.fontSize = size + 'px';
+      }
+    }
     container.querySelector('.info-desc').textContent = data.desc;
     container.querySelector('.info-list').innerHTML =
       data.points.map(p => `<li>${checkIcon()} ${p}</li>`).join('');
