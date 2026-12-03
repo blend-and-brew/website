@@ -2896,7 +2896,7 @@ height:100vh;
 .cart-side,
 .cart-mobile{
   background:linear-gradient(165deg, #FBF8F2 0%, var(--cream-dim) 100%);
-  border:1px solid rgba(198,138,69,0.28);
+  border:1px solid var(--brass);
   border-radius:18px;
   padding:0;
   overflow:hidden;
@@ -2908,11 +2908,11 @@ height:100vh;
 }
 .cart-side.active,
 .cart-mobile.active{
-  border-color:rgba(198,138,69,0.7);
+  border-color:var(--brass);
   box-shadow:
     0 1px 0 rgba(255,255,255,0.7) inset,
     0 22px 44px -16px rgba(20,18,16,0.34),
-    0 0 0 4px rgba(198,138,69,0.10);
+    0 0 0 4px rgba(198,138,69,0.18);
 }
 .cart-side.active{padding-bottom:22px;}
 .cart-mobile.active{padding:0 0 22px;max-height:760px;}
@@ -2922,7 +2922,7 @@ height:100vh;
   content:'';
   display:block;
   height:3px;
-  background:linear-gradient(90deg, var(--brass-deep), var(--brass-bright), var(--brass-deep));
+  background:var(--brass);
 }
 /* photo sits inset from the card edges with an open, divider-free look */
 .cart-side .cart-card-img,
