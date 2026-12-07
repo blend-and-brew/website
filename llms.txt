@@ -47,7 +47,7 @@ The website also provides a package calculator for customising coffee quantities
 
 ## Drinks menu
 
-The menu includes espresso-based coffee such as ristretto, espresso, macchiato, piccolo latte, long black, flat white, cappuccino, café latte and mocha. Other drinks include black tea, Earl Grey, green tea, chamomile, peppermint, hot chocolate and babycinos.
+The menu includes espresso-based coffee such as ristretto, espresso, macchiato, piccolo latte, long black, flat white, cappuccino, cafe latte and mocha. Other drinks include black tea, Earl Grey, green tea, chamomile, peppermint, hot chocolate and babycinos.
 
 Milk options listed on the website are full cream, skim, lactose-free, soy, oat and almond. Syrups include vanilla, caramel and hazelnut.
 
@@ -68,7 +68,7 @@ The website's booking calendar is used to request a date; Blend & Brew then cont
 
 ## Official website
 
-- [Blend & Brew — Mobile Coffee Cart Hire in Edensor Park, Western Sydney and Greater Sydney](https://www.blendandbrew.com.au/): Main website, current packages and pricing, drinks menu, booking calendar, FAQs and terms and conditions.
+- [Blend & Brew - Mobile Coffee Cart Hire in Edensor Park, Western Sydney and Greater Sydney](https://www.blendandbrew.com.au/): Main website, current packages and pricing, drinks menu, booking calendar, FAQs and terms and conditions.
 - [XML sitemap](https://www.blendandbrew.com.au/sitemap.xml): Website sitemap.
 
 ## Accuracy note
