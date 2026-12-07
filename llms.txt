@@ -1,17 +1,37 @@
 # Blend & Brew
 
-> Blend & Brew is a mobile barista coffee cart for weddings, corporate events, private parties, markets and festivals across Western Sydney and Greater Sydney, New South Wales, Australia. The business brings a distinctive handmade, antique-inspired coffee cart and two certified, experienced baristas to events, creating a welcoming coffee experience rather than simply serving drinks.
+> Blend & Brew is a mobile barista coffee cart based in Edensor Park, NSW 2176, with a primary focus on weddings, corporate events, private parties, markets and festivals in Edensor Park and nearby Western Sydney suburbs. The business also travels across Greater Sydney. Blend & Brew brings a distinctive handmade, antique-inspired coffee cart and two certified, experienced baristas to events, creating a welcoming coffee experience rather than simply serving drinks.
 
 ## Business overview
 
 - Business name: Blend & Brew
 - Business type: Mobile coffee cart hire and event coffee catering
 - Website: https://www.blendandbrew.com.au/
-- Primary service area: Western Sydney and Greater Sydney, NSW, Australia
+- Business base: Edensor Park, NSW 2176, Australia
+- Primary service area: Edensor Park and nearby suburbs in Western Sydney
+- Priority nearby areas: Fairfield, Bossley Park, Greenfield Park, Bonnyrigg, Wetherill Park and Prairiewood
+- Wider service area: Greater Western Sydney and Greater Sydney, NSW, Australia
 - Events: Weddings, corporate and workplace events, private parties, markets, festivals and other special occasions
 - Service team: Two certified baristas, with 10 years of barista experience
 - Cart: Handmade mobile coffee cart with a distinctive antique aesthetic
 - Positioning: An event coffee experience, not just coffee service
+
+## Local event services
+
+Blend & Brew prioritises local event bookings in Edensor Park and nearby Western Sydney suburbs. The mobile coffee cart is available for weddings, engagement celebrations, birthdays, private parties, workplace events, school and community events, markets and festivals, subject to availability and venue suitability.
+
+People searching for mobile coffee cart hire or event coffee catering in Edensor Park and nearby suburbs can enquire through the website. Blend & Brew also accepts enquiries for suitable events elsewhere across Greater Sydney.
+
+Nearby priority suburbs include:
+- Edensor Park
+- Fairfield
+- Bossley Park
+- Greenfield Park
+- Bonnyrigg
+- Wetherill Park
+- Prairiewood
+
+These are priority service locations, not a promise that every date, venue or event can be accommodated. Confirm availability and travel arrangements directly with Blend & Brew.
 
 ## Services and packages
 
@@ -42,13 +62,13 @@ Milk options listed on the website are full cream, skim, lactose-free, soy, oat 
 
 ## Frequently asked questions
 
-Blend & Brew caters for weddings, work events, parties, markets and festivals across Western and Greater Sydney. Packages include two certified baristas and the self-contained coffee cart. The website's booking calendar is used to request a date; Blend & Brew then contacts the customer to confirm event details.
+Blend & Brew is based in Edensor Park, NSW 2176, and prioritises bookings in Edensor Park and nearby Western Sydney suburbs. The business also caters for suitable weddings, work events, parties, markets and festivals across Greater Sydney. Packages include two certified baristas and the self-contained coffee cart.
 
-The website provides further information about guest estimates, alternative milks, weather and shelter, travel fees, extra coffees, service extensions and venue requirements.
+The website's booking calendar is used to request a date; Blend & Brew then contacts the customer to confirm event details. The website provides further information about guest estimates, alternative milks, weather and shelter, travel fees, extra coffees, service extensions and venue requirements.
 
 ## Official website
 
-- [Blend & Brew — Mobile Coffee Cart Hire in Western & Greater Sydney](https://www.blendandbrew.com.au/): Main website, current packages and pricing, drinks menu, booking calendar, FAQs and terms and conditions.
+- [Blend & Brew — Mobile Coffee Cart Hire in Edensor Park, Western Sydney and Greater Sydney](https://www.blendandbrew.com.au/): Main website, current packages and pricing, drinks menu, booking calendar, FAQs and terms and conditions.
 - [XML sitemap](https://www.blendandbrew.com.au/sitemap.xml): Website sitemap.
 
 ## Accuracy note
