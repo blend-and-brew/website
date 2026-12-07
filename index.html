@@ -5672,21 +5672,15 @@ textarea{
   "priceRange": "$295-$1050",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Edensor Park",
+    "addressLocality": "Sydney",
     "addressRegion": "NSW",
-    "postalCode": "2176",
     "addressCountry": "AU"
   },
-  "areaServed": [
-    {
-      "@type": "AdministrativeArea",
-      "name": "Western Sydney, New South Wales, Australia"
-    },
-    {
-      "@type": "City",
-      "name": "Greater Sydney, New South Wales, Australia"
-    }
-  ],
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": -33.8688, "longitude": 151.2093 },
+    "geoRadius": "50000"
+  },
   "sameAs": [
     "https://www.facebook.com/profile.php?id=61588292214287",
     "https://www.instagram.com/blendandbrew_au/"
