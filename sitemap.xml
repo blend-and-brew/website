@@ -5,6 +5,18 @@
     <loc>https://www.blendandbrew.com.au/</loc>
     <lastmod>2026-12-03</lastmod>
     <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Accent1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Accent2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Accent3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Accent4.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_031026.webp</image:loc>
     </image:image>
     <image:image>
@@ -14,13 +26,7 @@
       <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_121026.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_130926.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_161026.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_230926.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_241026.webp</image:loc>
@@ -33,6 +39,21 @@
     </image:image>
     <image:image>
       <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_280926.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_A.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_B.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_C.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_D.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_E.webp</image:loc>
     </image:image>
   </url>
 </urlset>
