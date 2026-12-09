@@ -1,7 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.blendandbrew.com.au/</loc>
     <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_031026.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_120926.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_121026.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_130926.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_161026.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_230926.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_241026.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_250926.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_261026.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blendandbrew.com.au/images/BlendandBrew_Event_280926.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
