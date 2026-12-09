@@ -799,7 +799,8 @@ height:100vh;
   will-change:transform;
   backface-visibility:hidden;
 }
-.step-link .ring svg{display:block; flex:0 0 auto;}
+.step-mark .ring svg,
+.step-link .ring svg{display:block; flex:0 0 auto; margin:0;}
 .step-link:hover .ring,
 .step-link:focus-visible .ring{transform:scale(1.1); box-shadow:0 0 14px 2px rgba(224,168,95,.45);}
 .step-link:hover h3,
@@ -833,7 +834,7 @@ height:100vh;
 .step-mark .ring{
   width:38px;height:38px;
   border-radius:50%;
-  border:1.5px solid var(--brass);
+  border:0;
   display:flex;align-items:center;justify-content:center;
   font-family:'Syne',sans-serif;
   font-size:15px;
@@ -2521,16 +2522,20 @@ height:100vh;
   margin-top:48px;
   font-size:13px;
   color:var(--cream-dim);
-  opacity:0.75;
   letter-spacing:0.03em;
   text-align:center;
+}
+
+/* "Drag to customise your event or select a package above." — change this colour to restyle it */
+.menu-note-main{
+  color:var(--brass-bright);
 }
 
 .menu-note-sub{
   display:inline-block;
   margin-top:8px;
   font-size:12px;
-  opacity:1;
+  opacity:0.75;
 }
 
 @media (max-width:540px){
@@ -2544,7 +2549,12 @@ height:100vh;
 
 .cart-section{
   position:relative;
-  overflow:hidden;
+  overflow:hidden; /* fallback for older browsers */
+  overflow:clip;   /* clips the coffee-stain art like 'hidden' did, but can't be
+    scrolled. With 'hidden', jumping to #menu / #stories (side-nav "Explore",
+    footer "Gallery") scrolled the section itself down 80px, swallowing its
+    top padding so the title sat right under the process section. A refresh
+    restored the page scroll instead of re-jumping, so the gap came back. */
 }
 
 /* Gallery/cart/menu section uses the standard .section-tight padding
@@ -2579,6 +2589,7 @@ height:100vh;
 .cart-carousel-viewport{
   width:100%;
   overflow:hidden;
+  overflow:clip; /* same fix as .cart-section: clip without being scrollable */
   transition:height .3s ease;
   min-height:340px; /* safety floor — the JS-computed exact height always
     takes over once layout settles, but this stops the section from ever
@@ -5408,13 +5419,9 @@ footer p.tag{
     right:33px;
     transform:translateY(-50%);
     z-index:70;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .6s ease;
-  }
-  .side-scrollnav.visible{
     opacity:1;
     pointer-events:auto;
+    --label-show:1; /* 1 = every section name showing (hero), 0 = compact ticks; JS eases it on scroll */
   }
 }
 
@@ -5438,9 +5445,9 @@ footer p.tag{
   text-transform:uppercase;
   color:var(--cream-dim);
   white-space:nowrap;
-  opacity:0;
-  transform:translateX(6px);
-  transition:opacity .3s ease, transform .3s ease, color .3s ease;
+  opacity:var(--label-show,0);
+  transform:translateX(calc((1 - var(--label-show,0)) * 6px));
+  transition:opacity .15s linear, transform .15s linear, color .3s ease;
 }
 
 .side-scrollnav-line{
@@ -5454,8 +5461,9 @@ footer p.tag{
 }
 
 .side-scrollnav-item:hover .side-scrollnav-label{
-  opacity:.85;
+  opacity:1;
   transform:translateX(0);
+  color:var(--brass-bright);
 }
 
 .side-scrollnav-item:hover .side-scrollnav-line{
@@ -5739,10 +5747,6 @@ textarea{
 
 <!-- ================= SIDE SCROLL NAV (DESKTOP ONLY) ================= -->
 <nav class="side-scrollnav" id="sideScrollNav" aria-label="Jump to section">
-  <a href="#how" class="side-scrollnav-item" data-target="how">
-    <span class="side-scrollnav-label">Process</span>
-    <span class="side-scrollnav-line"></span>
-  </a>
   <a href="#menu" class="side-scrollnav-item" data-target="menu">
     <span class="side-scrollnav-label">Explore</span>
     <span class="side-scrollnav-line"></span>
@@ -6104,11 +6108,15 @@ void main() {
       <div class="step step-link" id="stepPickDate" role="button" tabindex="0" aria-label="Pick a date: go to the booking section">
         <div class="step-mark">
 <div class="ring">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+  <svg viewBox="0 0 38 38" width="38" height="38" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="19" cy="19" r="18.25" stroke-width="1.5"/>
+    <g transform="translate(10 10) scale(0.75)" stroke-width="2">
     <rect x="3" y="5" width="18" height="16" rx="2"/>
     <line x1="16" y1="3" x2="16" y2="7"/>
     <line x1="8" y1="3" x2="8" y2="7"/>
     <line x1="3" y1="11" x2="21" y2="11"/>
+  
+    </g>
   </svg>
 </div>
 
@@ -6119,9 +6127,13 @@ void main() {
       <div class="step">
         <div class="step-mark">
 <div class="ring">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+  <svg viewBox="0 0 38 38" width="38" height="38" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="19" cy="19" r="18.25" stroke-width="1.5"/>
+    <g transform="translate(10 10) scale(0.75)" stroke-width="2">
     <path d="M22 6L12 13 2 6"/>
     <rect x="2" y="5" width="20" height="14" rx="2"/>
+  
+    </g>
   </svg>
 </div>
 
@@ -6132,11 +6144,17 @@ void main() {
       <div class="step">
         <div class="step-mark">
 <div class="ring">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/>
-    <path d="M16 10h2a2 2 0 0 1 0 4h-2"/>
-    <path d="M8 3c0 1-1 1.5-1 2.5S8 7 8 8"/>
-    <path d="M12 3c0 1-1 1.5-1 2.5S12 7 12 8"/>
+  <svg viewBox="0 0 38 38" width="38" height="38" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="19" cy="19" r="18.25" stroke-width="1.5"/>
+    <g transform="translate(10 10) scale(0.75)" stroke-width="2">
+    <g transform="translate(0.75 0.5) translate(12 12) scale(1.12) translate(-12 -12)">
+      <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/>
+      <path d="M16 10h2a2 2 0 0 1 0 4h-2"/>
+      <path d="M8 3c0 1-1 1.5-1 2.5S8 7 8 8"/>
+      <path d="M12 3c0 1-1 1.5-1 2.5S12 7 12 8"/>
+    </g>
+  
+    </g>
   </svg>
 </div>
 
@@ -7130,6 +7148,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Safety net for browsers without overflow:clip support: an anchor jump
+  // can scroll these clipped boxes internally, hiding the section's top
+  // padding. Snap them straight back.
+  [document.getElementById('cartSection'), viewport].forEach(el => {
+    if (!el) return;
+    const reset = () => { if (el.scrollTop || el.scrollLeft){ el.scrollTop = 0; el.scrollLeft = 0; } };
+    el.addEventListener('scroll', reset);
+    reset();
+  });
+
   window.updateCartCarouselHeight = updateViewportHeight;
 
   // Exposed so other controls (side nav, footer links) can jump straight
@@ -8064,7 +8092,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <div class="menu-note">
   <span class="menu-note-main">Drag to customise your event or select a package above.</span><br>
-  <span class="menu-note-sub">Exact pricing to be confirmed at booking.</span>
+  <span class="menu-note-sub">Customise your package to suit your event. Final booking details confirmed upon enquiry.</span>
 </div>
 
   </div>
@@ -10729,18 +10757,32 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Fade the rail in once we've scrolled a little way past the hero
+    // In the hero every section name is shown so visitors can see and click
+    // them. As you scroll down through the hero the names ease away, leaving
+    // the compact ticks (name still shows on hover and for the active section).
+    // To keep the names showing everywhere instead, set LABELS_FADE_END to 0.
     const heroEl = document.getElementById('top');
-    if (heroEl){
-      const visibilityObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          nav.classList.toggle('visible', !entry.isIntersecting);
-        });
-      }, { threshold: 0.35 });
-      visibilityObserver.observe(heroEl);
-    } else {
-      nav.classList.add('visible');
+    const LABELS_FADE_END = 0.35; // fraction of hero height scrolled until the names are gone
+    let fadeTicking = false;
+    function updateNavLabels(){
+      fadeTicking = false;
+      let show = 0;
+      if (LABELS_FADE_END === 0){
+        show = 1;
+      } else if (heroEl){
+        const r = heroEl.getBoundingClientRect();
+        show = 1 - Math.min(1, Math.max(0, -r.top / (r.height * LABELS_FADE_END)));
+      }
+      nav.style.setProperty('--label-show', show.toFixed(3));
     }
+    function requestNavLabels(){
+      if (fadeTicking) return;
+      fadeTicking = true;
+      requestAnimationFrame(updateNavLabels);
+    }
+    window.addEventListener('scroll', requestNavLabels, { passive: true });
+    window.addEventListener('resize', requestNavLabels);
+    updateNavLabels();
 
     // Track whichever section currently occupies the most viewport space
     // and light up its corresponding tick.
@@ -10754,6 +10796,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (ratio > bestRatio){ bestRatio = ratio; bestSection = section; }
       });
 
+      // While the hero still fills most of the screen it counts as the current
+      // section (no tick lit, light-on-dark styling), even if a smaller section
+      // below has a higher visible ratio.
+      if (heroEl && (ratios.get(heroEl) || 0) >= 0.5) bestSection = heroEl;
+
       if (bestSection){
         navItems.forEach(i => i.classList.remove('active'));
         const activeItem = sectionMap.get(bestSection);
@@ -10763,6 +10810,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
 
     sectionMap.forEach((item, section) => sectionObserver.observe(section));
+    // The hero and Process have no nav item; observing them just clears the
+    // active tick (and sets the right light/dark styling) while you're in them.
+    if (heroEl) sectionObserver.observe(heroEl);
+    const processEl = document.getElementById('how');
+    if (processEl) sectionObserver.observe(processEl);
   })();
 
   // ----- Scroll reveal -----
