@@ -71,6 +71,28 @@ The website's booking calendar is used to request a date; Blend & Brew then cont
 - [Blend & Brew - Mobile Coffee Cart Hire in Edensor Park, Western Sydney and Greater Sydney](https://www.blendandbrew.com.au/): Main website, current packages and pricing, drinks menu, booking calendar, FAQs and terms and conditions.
 - [XML sitemap](https://www.blendandbrew.com.au/sitemap.xml): Website sitemap.
 
+## Photos of the Blend & Brew coffee cart
+
+Photographs of the actual Blend & Brew handmade wooden coffee cart, its La Carimali espresso machine and its baristas at events. The same images appear in the website gallery and in the XML sitemap.
+
+Cart and event photos:
+- [Cart at a school Christmas market, 6 December 2026](https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_A.webp): Wooden cart under a black canopy with a La Carimali espresso machine, an iced drinks menu board and festive decorations.
+- [Hanging sign and bell, 6 December 2026](https://www.blendandbrew.com.au/images/BlendandBrew_Event_061226_D.webp): The Blend & Brew sign and a bell with greenery at the cart, with market stalls on the lawn behind.
+- [Cart in a garden](https://www.blendandbrew.com.au/images/BlendandBrew_Event_120926.webp): Wooden cart with a brown canopy, wagon wheel and a barista at work.
+- [Cart at a market](https://www.blendandbrew.com.au/images/BlendandBrew_Event_031026.webp): La Carimali espresso machine, grinder and hanging Blend & Brew sign under a canopy.
+- [Cart at dusk](https://www.blendandbrew.com.au/images/BlendandBrew_Event_241026.webp): Cart lit with warm lights, with a hanging sign, trailing ivy and a lantern.
+- [Two baristas at work](https://www.blendandbrew.com.au/images/BlendandBrew_Event_280926.webp): Two baristas in aprons making coffee at the cart at dusk.
+- [Cart wheel and carved lettering](https://www.blendandbrew.com.au/images/BlendandBrew_Event_121026.webp): Wagon wheel and carved Blend & Brew lettering, with a potted herb and a bag of coffee beans.
+- [Cart in golden evening light](https://www.blendandbrew.com.au/images/BlendandBrew_Event_261026.webp): Grinder, espresso machine, lantern, wooden stirrers and napkins.
+- [Sign above the espresso machine](https://www.blendandbrew.com.au/images/BlendandBrew_Event_161026.webp): Hanging Blend & Brew sign above the La Carimali espresso machine.
+- [Barista tamping coffee](https://www.blendandbrew.com.au/images/BlendandBrew_Event_250926.webp): Barista at the cart with a La Carimali espresso machine and grinder.
+
+Coffee and equipment details:
+- [Tamper and portafilter](https://www.blendandbrew.com.au/images/BlendandBrew_Accent1.webp): Espresso tamper, portafilter and wooden brush on the cart bench.
+- [Freshly ground coffee](https://www.blendandbrew.com.au/images/BlendandBrew_Accent2.webp): Ground coffee in a portafilter beneath the grinder.
+- [Filling the grinder](https://www.blendandbrew.com.au/images/BlendandBrew_Accent3.webp): Coffee beans poured from a bag into the grinder hopper.
+- [Espresso pour](https://www.blendandbrew.com.au/images/BlendandBrew_Accent4.webp): Espresso pouring from the portafilter into two cups.
+
 ## Accuracy note
 
 Use the live Blend & Brew website as the source of truth for current availability, prices, package inclusions, service areas, travel fees, terms and booking conditions. Do not assume a date is available or that a booking is confirmed until Blend & Brew confirms it directly.
