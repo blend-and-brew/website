@@ -331,20 +331,40 @@ body::-webkit-scrollbar {
   display:flex;
   align-items:center;
   justify-content:center;
-  background-image:url("images/CartPanorama%28Office%29_BlendandBrew.webp");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+  background-color:var(--walnut);
   color:var(--cream);
   overflow:hidden;
   padding:0;
 }
 
+/* Hero underlay: landscape photos that crossfade (see HERO UNDERLAY SLIDESHOW script).
+   Sits under the ::before dark gradient overlay (z-index:1). */
+.hero-slides{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  opacity:0;
+  transition:opacity 1.6s ease-in-out;
+  will-change:opacity;
+}
+.hero-slide.is-active{opacity:1;}
+
 @media (max-width:880px){
-  .hero{
+  .hero-slide{
     background-attachment:scroll;
   }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-slide{transition:none;}
 }
 
 .hero::before{
@@ -5764,6 +5784,7 @@ textarea{
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
+<div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
 <div class="hero-side-rays" id="heroSideRays" aria-hidden="true"></div>
 <div class="wrap hero-grid">
     <div class="reveal in hero-content">
@@ -5796,6 +5817,44 @@ textarea{
 
 
 </div></section>
+
+<!-- ================= HERO UNDERLAY SLIDESHOW =================
+     Crossfades through landscape photos behind the hero every 4 seconds.
+     To add photos, append landscape (wider than tall) image paths to HERO_PHOTOS. -->
+<script>
+(function(){
+  var HERO_PHOTOS = [
+    "images/BlendandBrew_Event_250926.webp"
+    // , "images/YourNextLandscapePhoto.webp"
+  ];
+  var INTERVAL_MS = 4000;
+
+  var box = document.getElementById('heroSlides');
+  if (!box || !HERO_PHOTOS.length) return;
+
+  var slides = HERO_PHOTOS.map(function(src, i){
+    var d = document.createElement('div');
+    d.className = 'hero-slide' + (i === 0 ? ' is-active' : '');
+    d.style.backgroundImage = 'url("' + encodeURI(src) + '")';
+    box.appendChild(d);
+    return d;
+  });
+
+  // Preload so the crossfade never reveals a half-loaded image
+  HERO_PHOTOS.forEach(function(src){ var im = new Image(); im.src = src; });
+
+  if (slides.length < 2) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var cur = 0;
+  setInterval(function(){
+    if (document.hidden) return;
+    slides[cur].classList.remove('is-active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('is-active');
+  }, INTERVAL_MS);
+})();
+</script>
 
 <!-- ================= HERO SCROLL CUE — CLICK TO SCROLL PAST HERO ================= -->
 <script>
