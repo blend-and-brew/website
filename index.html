@@ -597,6 +597,35 @@ height:100vh;
   margin:0 .6em;
 }
 
+/* Occasional shimmer: a soft brass-gold light slides across "Mobile Coffee Cart"
+   once every ~6s, then rests. Starts after the hero intro has finished. */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-eyebrow .eyebrow-part:first-child{
+    background-image:linear-gradient(100deg,
+      rgba(255,255,255,.82) 0%,
+      rgba(255,255,255,.82) 38%,
+      var(--bulb) 50%,
+      rgba(255,255,255,.82) 62%,
+      rgba(255,255,255,.82) 100%);
+    background-size:260% 100%;
+    background-position:100% 0;
+    background-repeat:no-repeat;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    animation:eyebrowShimmer 6s ease-in-out 5s infinite;
+  }
+}
+@keyframes eyebrowShimmer{
+  0%{background-position:100% 0;}
+  33%{background-position:0% 0;}
+  100%{background-position:0% 0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-eyebrow .eyebrow-part:first-child{animation:none;}
+}
+
 .hero h1{
   margin:0;
   font-size:clamp(46px,8vw,52px);
