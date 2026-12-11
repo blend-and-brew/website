@@ -8027,7 +8027,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="calc-pkg-price">$295</span>
           <span class="calc-pkg-tooltip" role="tooltip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            2hr Service
+            1hr Service
           </span>
         </button>
         <button class="calc-pkg" data-count="50" type="button">
@@ -8204,12 +8204,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return anchors.find(a => a.c === c) || null;
   }
 
-  // Service hours mirror the package tooltips/dropdown rows (Babycino,
+  // Service hours mirror the package tooltips/dropdown rows (Babycino: 1hr,
   // Piccolo & The Latte: 2hr, The Grande: 3hr, The Barista: 4hr). Custom/
   // in-between totals (from the slider or a typed Servings value) fall
   // into whichever tier they sit within, and anything above the Barista's
   // 200 coffees is treated the same as the Barista's own 4hr service.
   function serviceHoursForCoffees(c){
+    if (c <= 25) return 1;
     if (c <= 100) return 2;
     if (c <= 150) return 3;
     return 4;
@@ -8240,7 +8241,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pkgHeaderToggle = document.getElementById('pkgHeaderToggle');
 
   // Service time the customer has set themselves via the booking's start/end
-  // times when it differs from the package's own (2hr/3hr/4hr) service time.
+  // times when it differs from the package's own (1hr/2hr/3hr/4hr) service time.
   // null = "follows the package". While it differs, the package reads as
   // Custom. It is reset whenever the package / coffee total changes.
   let customServiceHours = null;
@@ -8507,7 +8508,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Sheet's "Package Price" column, so COGS can read back the same
     // number the customer was quoted — no matter how the total was reached.
     if (packagePriceInput && typeof price !== 'undefined') packagePriceInput.value = price;
-    // Carries the same 2hr/3hr/4hr service time shown in the tooltip/status
+    // Carries the same 1hr/2hr/3hr/4hr service time shown in the tooltip/status
     // pill through to the Google Sheet, so COGS can read back exactly how
     // many hours of service this total (preset or Custom) actually included
     // — rather than re-deriving it from the package name, which breaks for
@@ -8984,7 +8985,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="booking-pkg-list" id="bookingPkgList">
               <button type="button" class="booking-pkg-option" data-count="25">
                 <span class="booking-pkg-name">Babycino</span>
-                <span class="booking-pkg-meta"><span class="booking-pkg-hours">2hr service</span><span class="booking-pkg-meta-sep">&middot;</span><span class="booking-pkg-guests">Suitable for ~20 guests</span></span>
+                <span class="booking-pkg-meta"><span class="booking-pkg-hours">1hr service</span><span class="booking-pkg-meta-sep">&middot;</span><span class="booking-pkg-guests">Suitable for ~20 guests</span></span>
                 <span class="booking-pkg-price">$295</span>
               </button>
               <button type="button" class="booking-pkg-option" data-count="50">
