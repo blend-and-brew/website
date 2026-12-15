@@ -5352,10 +5352,11 @@ footer .wrap{
   height: var(--icon-size);
 }
 
-/* Mobile: footer social icons at double size */
+/* Mobile: footer social icons - circle is 45px, and the icon keeps the same
+   proportion inside it as on desktop (28px icon in a 48px circle = 58%). */
 @media (max-width:900px){
   .footer-socials{ gap: 14px; }
-  .footer-social-link{ width: 45px; height: 45px; --icon-size: 42px; }
+  .footer-social-link{ width: 45px; height: 45px; --icon-size: 26.25px; }
 }
 
 
