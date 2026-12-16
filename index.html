@@ -5415,7 +5415,7 @@ footer p.tag{
 }
 
 .footer-logo img{
-  width: 160px;
+  width: 200px;
   height: auto;
   display: block;
 }
@@ -9159,7 +9159,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         required
                         placeholder="0400 000 000"
                         inputmode="numeric"
-                        maxlength="12">
+                        maxlength="16">
                     </div>
 
                     <div class="form-group">
@@ -11238,7 +11238,8 @@ bookingForm.addEventListener('submit', async (e) => {
   // =========================
   // 1. FORM DATA (for Formspree)
   // =========================
-phoneInput.value = phoneInput.value.replace(/\D/g, '');
+  addAreaCode();
+  phoneInput.value = phoneInput.value.replace(/\D/g, '');
   const formData = new FormData(bookingForm);
   formData.append("selectedDate", dateStr);
   formData.append("package", (document.getElementById('packageInput') || {}).value || "");
@@ -11446,23 +11447,39 @@ emailInput.addEventListener('input', () => {
   emailInput.setCustomValidity('');
 });
 
-// Phone number formatting: 0400 000 000
+// Phone number formatting: mobile 0400 000 000, landline 02 0000 0000
 const phoneInput = document.getElementById('phone');
 
-phoneInput.addEventListener('input', function () {
+function formatPhone(value) {
+  const n = value.replace(/\D/g, '').substring(0, 10);
+  let parts;
 
-  let numbers = this.value.replace(/\D/g, '');
-
-  numbers = numbers.substring(0, 10);
-
-  if (numbers.length > 7) {
-    this.value = numbers.replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3');
-  } else if (numbers.length > 4) {
-    this.value = numbers.replace(/(\d{4})(\d+)/, '$1 $2');
+  if (/^0[2378]/.test(n)) {
+    // Landline with area code
+    parts = [n.slice(0, 2), n.slice(2, 6), n.slice(6)];
+  } else if (/^[2-9]/.test(n) && n.length <= 8) {
+    // Landline typed without area code
+    parts = [n.slice(0, 4), n.slice(4)];
   } else {
-    this.value = numbers;
+    // Mobile
+    parts = [n.slice(0, 4), n.slice(4, 7), n.slice(7)];
   }
+
+  return parts.filter(Boolean).join(' ');
+}
+
+// An 8-digit landline without an area code defaults to 02
+function addAreaCode() {
+  const n = phoneInput.value.replace(/\D/g, '');
+  if (/^[2-9]\d{7}$/.test(n)) {
+    phoneInput.value = formatPhone('02' + n);
+  }
+}
+
+phoneInput.addEventListener('input', function () {
+  this.value = formatPhone(this.value);
 });
+phoneInput.addEventListener('blur', addAreaCode);
 
 </script>
 
