@@ -5322,12 +5322,12 @@ footer .wrap{
 }
 
 .footer-social-link{
-  --icon-size: 28px;
+  --icon-size: 27.13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 46.51px;
+  height: 46.51px;
   border-radius: 50%;
   border: 2px solid var(--line-on-dark);
   color: var(--cream);
@@ -5352,20 +5352,36 @@ footer .wrap{
   height: var(--icon-size);
 }
 
-/* Mobile: footer social icons - circle is 45px, and the icon keeps the same
-   proportion inside it as on desktop (28px icon in a 48px circle = 58%). */
+/* Mobile: footer social icons - circle is 43.61px, and the icon keeps the same
+   proportion inside it as on desktop (27.13px icon in a 46.51px circle = 58%). */
 @media (max-width:900px){
   .footer-socials{ gap: 14px; }
-  .footer-social-link{ width: 45px; height: 45px; --icon-size: 26.25px; }
+  .footer-social-link{ width: 43.61px; height: 43.61px; --icon-size: 25.44px; }
 }
 
 
 footer p.tag{
   font-size: 13.5px;
   color: var(--cream-dim);
-  max-width: 250px;
   line-height: 1.55;
   opacity: 0.75;
+}
+
+/* Tagline + socials share one width, set by the first line of the tagline,
+   so the last button ends where "corporate" does. */
+.footer-tag-group{
+  width: max-content;
+}
+
+.footer-tag-group p.tag{
+  white-space: nowrap;
+}
+
+.footer-tag-group .footer-socials{
+  width: 0;
+  min-width: 100%;
+  gap: 6px;
+  justify-content: space-between;
 }
 
 .footer-col h4{
@@ -6280,7 +6296,7 @@ void main() {
                 <div class="review-bar-stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg></div>
                 <div class="review-bar-text">
                   <span class="review-bar-title">Had a coffee from us?</span>
-                  <span class="review-bar-sub">A quick Google review means a lot to our small team.</span>
+                  <span class="review-bar-sub">A quick Google review means a lot to us!</span>
                 </div>
               </div>
               <a class="btn btn-brass js-review-link" href="https://search.google.com/local/writereview?placeid=ChIJo5fqQMqXEmsRZlekh5zYHnA" target="_blank" rel="noopener">
@@ -7974,7 +7990,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="review-bar-stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.5 1.7 6.7L12 17.1l-6 3.5 1.7-6.7-5.3-4.5 6.9-.5z"/></svg></div>
                 <div class="review-bar-text">
                   <span class="review-bar-title">Had a coffee from us?</span>
-                  <span class="review-bar-sub">A quick Google review means a lot to our small team.</span>
+                  <span class="review-bar-sub">A quick Google review means a lot to us!</span>
                 </div>
               </div>
               <a class="btn btn-brass js-review-link" href="https://search.google.com/local/writereview?placeid=ChIJo5fqQMqXEmsRZlekh5zYHnA" target="_blank" rel="noopener">
@@ -10468,12 +10484,14 @@ function getFullAddress() {
 
       <!-- BRAND -->
       <div>
+        <div class="footer-tag-group">
         <div class="footer-logo">
           <img src="images/LinearLogo_Image.webp" alt="Blend & Brew mobile coffee cart logo" loading="lazy" decoding="async">
         </div>
 
         <p class="tag">
-          Coffee cart for weddings, corporate events, parties and markets.
+          Coffee cart for weddings, corporate<br>
+          events, parties and markets.
         </p>
 
         <div class="footer-socials">
@@ -10521,6 +10539,7 @@ function getFullAddress() {
                 d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
             </svg>
           </a>
+        </div>
         </div>
       </div>
 
