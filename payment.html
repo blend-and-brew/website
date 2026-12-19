@@ -586,8 +586,28 @@ img{max-width:100%;display:block;}
   animation:tickJump 0.6s cubic-bezier(.2,.8,.2,1) both;
 }
 
+/* Let every flex/grid ancestor shrink below its content's natural width, so
+   Square's white card field (and the Amount due row) can never push the card
+   wider than the screen. */
+.bento-wrapper, .pay-card, #paymentForm, #paymentFormWrap, .pay-summary{min-width:0;}
+.pay-summary-row .label{flex:0 0 auto;}
+.pay-summary-row .value{min-width:0; overflow-wrap:anywhere;}
+.pay-summary-row.total .value{flex-shrink:0; white-space:nowrap;}
+.pay-breakdown-item .b-label{min-width:0; overflow-wrap:anywhere;}
+.pay-breakdown-item .b-value{flex-shrink:0;}
+#card-container{max-width:100%; overflow:hidden;}
+#card-container iframe{max-width:100% !important; min-width:0 !important;}
+.pay-success .pay-receipt-ref{max-width:100%; flex-wrap:wrap; justify-content:center; text-align:center; overflow-wrap:anywhere;}
+
 @media (max-width:480px){
   .pay-card{padding:30px 22px 26px;}
+}
+@media (max-width:400px){
+  body{padding:24px 10px;}
+  .pay-card{padding:26px 14px 22px;}
+  .pay-summary{padding:16px 14px;}
+  #card-container{padding:6px;}
+  .pay-summary-row.total .value{font-size:20px;}
 }
 
 /* ============ SUCCESS PULSE (background) ============
