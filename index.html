@@ -2166,16 +2166,38 @@ height:100vh;
               border-color .25s ease, background .25s ease;
 }
 
-.calc-pkg-note:hover,
+.calc-pkg-note.is-open,
 .calc-pkg-note:focus-visible{
   /* opens into a circle the height of the package squares (JS keeps
-     --calc-pkg-h in sync with their real height) */
+     --calc-pkg-h in sync with their real height). Mouse: opens on hover.
+     Touch (iPad/phone): first tap opens it, second tap jumps to booking. */
   width:var(--calc-pkg-h,113px);
   height:var(--calc-pkg-h,113px);
-  padding:20px 17px;
+  padding:12px 10px;
+  flex-direction:column;
+  gap:4px;
   border-radius:50%;
   border-color:var(--brass);
   background:rgba(224,168,95,0.08);
+  animation:noteRing 1.6s ease-out 0.45s infinite;
+}
+@media (hover:hover) and (pointer:fine){
+  .calc-pkg-note:hover{
+    width:var(--calc-pkg-h,113px);
+    height:var(--calc-pkg-h,113px);
+    padding:12px 10px;
+    flex-direction:column;
+    gap:4px;
+    border-radius:50%;
+    border-color:var(--brass);
+    background:rgba(224,168,95,0.08);
+    animation:noteRing 1.6s ease-out 0.45s infinite;
+  }
+}
+@keyframes noteRing{
+  0%{box-shadow:0 0 0 0 rgba(224,168,95,0.55);}
+  70%{box-shadow:0 0 0 12px rgba(224,168,95,0);}
+  100%{box-shadow:0 0 0 0 rgba(224,168,95,0);}
 }
 
 .calc-pkg-note-icon{
@@ -2190,24 +2212,67 @@ height:100vh;
 }
 .calc-pkg-note-icon svg{display:block;width:16px;height:16px;}
 
-.calc-pkg-note:hover .calc-pkg-note-icon,
+.calc-pkg-note.is-open .calc-pkg-note-icon,
 .calc-pkg-note:focus-visible .calc-pkg-note-icon{
   opacity:0;
   transform:scale(0.4) rotate(90deg);
 }
+@media (hover:hover) and (pointer:fine){
+  .calc-pkg-note:hover .calc-pkg-note-icon{opacity:0;transform:scale(0.4) rotate(90deg);}
+}
 
 .calc-pkg-note-text{
-  font-size:9.5px;
-  line-height:1.3;
+  font-size:11px;
+  line-height:1.25;
+  font-weight:600;
   letter-spacing:0.005em;
   text-align:center;
   opacity:0;
 }
 
-.calc-pkg-note:hover .calc-pkg-note-text,
+/* Pointing-hand icon: appears once the circle is open and taps up and down
+   to show the circle can be pressed again to jump to the booking form. */
+.calc-pkg-note-hand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--brass-bright);
+  opacity:0;
+  height:0;
+}
+.calc-pkg-note-hand svg{display:block;width:24px;height:24px;}
+
+.calc-pkg-note.is-open .calc-pkg-note-text,
 .calc-pkg-note:focus-visible .calc-pkg-note-text{
   opacity:1;
   transition:opacity .3s ease .08s;
+}
+.calc-pkg-note.is-open .calc-pkg-note-hand,
+.calc-pkg-note:focus-visible .calc-pkg-note-hand{
+  opacity:1;
+  height:auto;
+  transition:opacity .3s ease .25s;
+  animation:noteTap 1.1s ease-in-out .5s infinite;
+}
+@media (hover:hover) and (pointer:fine){
+  .calc-pkg-note:hover .calc-pkg-note-text{opacity:1;transition:opacity .3s ease .08s;}
+  .calc-pkg-note:hover .calc-pkg-note-hand{
+    opacity:1;
+    height:auto;
+    transition:opacity .3s ease .25s;
+    animation:noteTap 1.1s ease-in-out .5s infinite;
+  }
+}
+@keyframes noteTap{
+  0%,100%{transform:translateY(0) scale(1);}
+  45%{transform:translateY(-4px) scale(1.14);}
+  60%{transform:translateY(0) scale(0.94);}
+}
+@media (prefers-reduced-motion: reduce){
+  .calc-pkg-note.is-open, .calc-pkg-note:focus-visible, .calc-pkg-note:hover,
+  .calc-pkg-note.is-open .calc-pkg-note-hand,
+  .calc-pkg-note:focus-visible .calc-pkg-note-hand,
+  .calc-pkg-note:hover .calc-pkg-note-hand{animation:none;}
 }
 
 @media (min-width:1024px){
@@ -5744,7 +5809,7 @@ textarea{
   ],
   "logo": "https://www.blendandbrew.com.au/images/BBLogo_Condensed.webp",
   "url": "https://www.blendandbrew.com.au/",
-  "email": "blendandbrew@hotmail.com.au",
+  "email": "blendandbrew@hotmail.com",
   "priceRange": "$295-$1050",
   "address": {
     "@type": "PostalAddress",
@@ -5777,6 +5842,85 @@ textarea{
   ]
 }
 </script>
+
+<style id="bb-ipad-and-fit-fixes">
+/* ===== Hero background: always fit the screen's width (portrait iPad / phones),
+   never zoom in to fill the height. background-attachment:fixed is also
+   unreliable on iOS and was what made the photos look over-zoomed. ===== */
+@media (orientation: portrait){
+  .hero-slide{
+    background-size:100% auto;
+    background-position:center center;
+    background-attachment:scroll;
+  }
+}
+@media (hover:none){
+  .hero-slide{background-attachment:scroll;}
+}
+
+/* ===== Hero logo glow: iPad/Safari ignores border-radius + overflow:hidden on
+   GPU-composited, blended children, so the glow showed as a square. A
+   clip-path circle is honoured everywhere. ===== */
+.hero-logo-wrap{
+  -webkit-clip-path:circle(50% at 50% 50%);
+  clip-path:circle(50% at 50% 50%);
+  isolation:isolate;
+  -webkit-mask-image:-webkit-radial-gradient(white, black);
+  transform:translateZ(0);
+}
+.hero-logo-shapeblur{
+  border-radius:50%;
+  -webkit-clip-path:circle(50% at 50% 50%);
+  clip-path:circle(50% at 50% 50%);
+  overflow:hidden;
+}
+.hero-logo-shapeblur canvas{border-radius:50%;}
+
+/* ===== Hero, Gallery and Booking each fill one screen height. min-height (not
+   height) so that if the content cannot fit it grows naturally and is never
+   squashed. Spacing tightens on shorter screens first. ===== */
+#cartSection, #mobileGallery, #book{
+  min-height:100vh;
+  min-height:100dvh;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+#cartSection > .wrap, #mobileGallery > .wrap, #book > .wrap{width:100%;}
+@media (min-width:901px){
+  #mobileGallery{display:none;}
+}
+@media (max-width:900px){
+  #cartSection{min-height:0;display:block;}
+}
+
+@media (max-height:860px){
+  #cartSection.section-tight, #mobileGallery.section-tight, #book.section-tight{
+    padding-top:clamp(24px,5vh,80px);
+    padding-bottom:clamp(24px,5vh,80px);
+  }
+  #cartSection .section-head, #mobileGallery .section-head, #book .section-head{
+    margin-bottom:clamp(12px,3vh,56px);
+  }
+  #cartSection .section-head h2, #mobileGallery .section-head h2, #book .section-head h2{
+    font-size:clamp(24px,5.2vh,46px);
+    margin-bottom:6px;
+  }
+  #cartSection .eyebrow, #mobileGallery .eyebrow, #book .eyebrow{margin-bottom:clamp(4px,1.2vh,14px);}
+  .cart-carousel-page .section-head{margin-bottom:clamp(12px,3vh,32px);}
+}
+@media (max-height:700px){
+  #cartSection.section-tight, #mobileGallery.section-tight, #book.section-tight{
+    padding-top:clamp(16px,3.5vh,40px);
+    padding-bottom:clamp(16px,3.5vh,40px);
+  }
+  #book .section-head p.note{font-size:12px;line-height:1.4;margin:0;}
+}
+@media (min-width:901px) and (max-height:820px){
+  .booking-left-front{padding:clamp(16px,3.2vh,44px);}
+}
+</style>
 </head>
 <body>
 
@@ -6340,7 +6484,7 @@ void main() {
               </a>
 
               <!-- EMAIL -->
-              <a href="mailto:%22Blend%20and%20Brew%22%20%3Cblendandbrew@hotmail.com.au%3E"
+              <a href="mailto:%22Blend%20and%20Brew%22%20%3Cblendandbrew@hotmail.com%3E"
                  class="social-link"
                  target="_self"
                  aria-label="Email"
@@ -8209,13 +8353,13 @@ document.addEventListener("DOMContentLoaded", () => {
         </button>
       </div>
       </fieldset>
-<button type="button" class="calc-pkg-note" id="calcPkgNote" aria-label="Need higher volumes? Click to jump to booking and start your event details.">
+<button type="button" class="calc-pkg-note" id="calcPkgNote" aria-label="Need more coffees? Tap to open, then tap again to jump to the booking form and enter your number.">
         <span class="calc-pkg-note-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </span>
-        <span class="calc-pkg-note-text" aria-hidden="true">
-          Need higher volumes?<br><br>
-          Send your request in the form below.
+        <span class="calc-pkg-note-text" aria-hidden="true">Need more coffees?</span>
+        <span class="calc-pkg-note-hand" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
         </span>
       </button>
     </div>
@@ -8928,8 +9072,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Touch (iPad / phone) has no hover, so the first tap opens the circle
+  // and a second tap jumps to booking. A mouse opens it on hover and a
+  // single click jumps, as before.
+  let lastPointer = 'mouse';
+  note.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; });
+  document.addEventListener('pointerdown', (e) => {
+    if (!note.contains(e.target)) note.classList.remove('is-open');
+  });
+
   note.addEventListener('click', (e) => {
     e.stopPropagation();
+    if (lastPointer !== 'mouse' && !note.classList.contains('is-open')) {
+      note.classList.add('is-open');
+      lastPointer = 'mouse';
+      return;
+    }
+    note.classList.remove('is-open');
     bookSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     // Switch the booking wizard to the Event tab (index 1) once the
@@ -8956,7 +9115,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "name": "What events do you do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We love a good event! Weddings, work events, parties, markets and festivals all over Western and Greater Sydney."
+        "text": "Weddings, work events, parties, markets and festivals all over Western and Greater Sydney."
       }
     },
     {
@@ -8964,7 +9123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "name": "What's included in a package?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two certified baristas and our self-contained coffee cart, all set up on site at your event."
+        "text": "Two certified baristas, our self-contained coffee cart, and setup and pack-down at your event. Alternative milks and syrups are included too."
       }
     },
     {
@@ -8972,7 +9131,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "name": "How many coffees should I book?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Here's a rough guide: 25 coffees suits about 20 guests, 100 coffees about 80 guests, and 200 coffees about 160 guests. Packages run from 25 to 200 coffees, and the calculator in the Packages section shows the price for your crowd."
+        "text": "Here's a rough guide: 25 coffees suits about 20 guests, 100 coffees about 80 guests, and 200 coffees about 160 guests. Packages run from 25 to 200 coffees. The easiest way to work out your number is the package calculator in the Packages section: drag the slider to match the size of your event (or switch between Coffees and Guests) and the price updates straight away."
       }
     },
     {
@@ -9004,7 +9163,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "name": "What if it rains or gets windy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We can work outdoors, but if it's wet or windy we'll need some cover, like a marquee or veranda, plus a power point nearby. Let us know your setup when you book and we'll help you plan around it."
+        "text": "We can work outdoors, but if it's wet or windy we'll need some cover, plus a power point nearby. Let us know whether your location is sheltered or exposed when you book, and we can provide a marquee or umbrella on request."
       }
     },
     {
@@ -9020,7 +9179,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "name": "What if we need more coffees than our package includes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No worries. We'll let you know when your package reaches its coffee limit, and it's up to you whether we keep going. Any extra coffees are paid for by the host rather than your guests, at a price we'll agree with you, and invoiced on the day."
+        "text": "No worries. We'll let you know when your package reaches its coffee limit, and it's up to you whether we keep going. Any extra coffees are paid for by the host on the spot, or guests can pay individually at $5 for a small, $6.50 for a regular and $8 for an iced drink."
       }
     },
     {
@@ -9028,7 +9187,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "name": "Can we extend service on the day?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We know plans can change on the day, so just have a chat with us. If we're free, we'll happily stay on and keep the coffees flowing, though we can't promise it. Any extra time is charged at our standard hourly rate, which we'll confirm with you before it starts. Just like extra coffees, it's paid for by the host and invoiced on the day."
+        "text": "We know plans can change on the day, so just have a chat with us. If we're free, we'll happily stay on and keep the coffees flowing, though we can't promise it. Any extra time is charged at our standard hourly rate, which we'll confirm with you before it starts. Just like extra coffees, it's paid for by the host on the spot."
       }
     },
     {
@@ -10531,7 +10690,7 @@ function getFullAddress() {
             </svg>
           </a>
 
-          <a href="mailto:%22Blend%20and%20Brew%22%20%3Cblendandbrew@hotmail.com.au%3E"
+          <a href="mailto:%22Blend%20and%20Brew%22%20%3Cblendandbrew@hotmail.com%3E"
              class="footer-social-link"
              aria-label="Email">
             <svg viewBox="0 0 24 24" width="15" height="15">
@@ -10567,7 +10726,7 @@ function getFullAddress() {
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
-          <li><a href="mailto:blendandbrew@hotmail.com.au">blendandbrew@hotmail.com.au</a></li>
+          <li><a href="mailto:blendandbrew@hotmail.com">blendandbrew@hotmail.com</a></li>
           <li style="color:var(--brass); font-size:14px;">Western & Greater Sydney, NSW</li>
         </ul>
       </div>
@@ -10596,29 +10755,28 @@ function getFullAddress() {
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>1. Booking &amp; Payment</h4>
     <p><strong>Booking confirmation.</strong> A booking is not confirmed until any required deposit or payment has been received and Blend &amp; Brew has confirmed the booking in writing. The booking confirmation forms part of these Terms &amp; Conditions and sets out the package, date, service location, service hours, included drinks, travel fee and total price for your booking. If there is an inconsistency between these Terms &amp; Conditions and the booking confirmation, the booking confirmation applies to the extent of that inconsistency.</p>
-    <p><strong>Payment.</strong> Unless otherwise stated in writing, any remaining balance is due by the date specified in your booking confirmation. If payment required before the event has not been received by the due date, Blend &amp; Brew will contact you to arrange payment and, if the amount remains unpaid, may need to cancel the booking, subject to applicable law.</p>
+    <p><strong>Payment.</strong> Unless otherwise stated in writing, any remaining balance is due by the date specified in your booking confirmation. If payment required before the event has not been received by the due date, Blend &amp; Brew may cancel the booking, subject to applicable law. It is the client's responsibility to make payment on time, and Blend &amp; Brew is not obliged to contact the client to arrange or follow up payment.</p>
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2. Package &amp; Service</h4>
-    <p><strong>Drinks.</strong> A drink means one beverage served by Blend &amp; Brew in accordance with your selected package. Milk selection, alternative milk, additional espresso shots or other reasonable modifications do not count as additional drinks unless otherwise specified in writing.</p>
+    <p><strong>Drinks.</strong> A drink means one beverage served by Blend &amp; Brew in accordance with your selected package.</p>
+    <p><strong>Milk, alternatives and modifications.</strong> Your choice of milk, alternative milk, additional espresso shots and any other reasonable modifications form part of the single drink being served. They are included as part of that drink, whether or not they are additional to the standard recipe, and do not count as additional drinks.</p>
     <p><strong>Service hours.</strong> Your package includes a specified number of service hours, which commence at the agreed service start time regardless of any delays to the event schedule. If the client or venue delays the start of service, Blend &amp; Brew is not required to extend the finish time to make up for lost time. Setup and pack-down are provided at no additional cost and are completed outside of your booked service hours.</p>
-    <p>Service concludes at the end of your booked hours. If any drinks remain in your package when the service time has finished, we kindly ask for your understanding that the remaining balance is forfeited due to the time limit, and no refund or credit applies.</p>
-    <p><strong>Early finish.</strong> If the client or event chooses to finish service earlier than the booked service period, the booking price remains payable in full. Finishing early does not create an entitlement to a partial refund or credit.</p>
-    <p><strong>Additional drinks.</strong> If demand exceeds the drinks included in your package, Blend &amp; Brew will let the event host know when the package reaches its limit, and the host can decide whether service continues. If it does, additional drinks are charged at a price agreed with Blend &amp; Brew. Payment is covered under &ldquo;Payment for additional drinks and time&rdquo; below.</p>
+    <p>Service concludes at the end of your booked hours. If any drinks remain in your package when the service time has finished, the remaining balance is forfeited.</p>
+    <p><strong>Early finish.</strong> If the client or event chooses to finish service earlier than the booked service period, the booking price remains payable in full. Finishing early does not give rise to any right or claim to a refund or credit. Any refund or credit in that circumstance is at the sole discretion of Blend &amp; Brew, subject to applicable law.</p>
+    <p><strong>Additional drinks.</strong> If demand exceeds the drinks included in your package, Blend &amp; Brew will let the event host know when the package reaches its limit, and the host can decide whether service continues. If it does, additional drinks are charged as set out under &ldquo;Payment for additional drinks and time&rdquo; below.</p>
     <p><strong>Additional service time.</strong> If you would like to extend service beyond your booked hours on the day, please speak to your baristas. Extra time is offered subject to availability (including the baristas' next commitment) and is not guaranteed.</p>
-    <p>Any extension must be approved on-site by the attending baristas before the additional time begins. Once approved, additional service time will be charged at our standard hourly rate, confirmed with you at the time of approval.</p>
-    <p><strong>Payment for additional drinks and time.</strong> Anything additional on the day, including additional drinks and additional service time, is the responsibility of the client (the event host), not your guests. It is invoiced on the day of the event, and payment is required within seven (7) days of the invoice date. The client agrees to pay for all additional drinks served and additional time approved. Extra time is not considered confirmed, and is not covered by this booking's insurance or staffing arrangements, until it has been approved on-site and the charge confirmed.</p>
+    <p>Any extension must be approved on-site by the attending baristas before the additional time begins. The event host (client) must pay for all additional service time, charged at our standard hourly rate and confirmed at the time of approval. Payment must be made on the spot for the extension to be accepted.</p>
+    <p><strong>Payment for additional drinks and time.</strong> The event host (client) is responsible for paying for any increased package time or additional package (bulk) drinks, and payment is required on the spot, before the additional service is provided. Alternatively, the host may choose to have guests pay individually for any extra drinks, at $5 for a small, $6.50 for a regular and $8 for an iced drink. Extra time is not considered confirmed, and is not covered by this booking's insurance or staffing arrangements, until it has been approved on-site and payment has been made.</p>
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>3. Venue Requirements</h4>
     <p>To help us deliver a smooth service, please make sure the venue and event site meet the following before the event:</p>
     <ul>
       <li><strong>Power:</strong> functional standard 10A power outlets located within reach of the coffee cart. Blend &amp; Brew is not responsible for delays or inability to operate caused by inadequate, unavailable, interrupted or unsafe venue power.</li>
-      <li><strong>Access and parking:</strong> reasonable access to a loading zone or temporary parking space at, or immediately adjacent to, the venue for approximately 30 minutes before and after the booked service period, to allow for setup and pack-down, which are provided free of charge. If suitable loading access is unavailable, Blend &amp; Brew may be unable to provide the service as quoted and may require the client to arrange reasonable alternative access.</li>
+      <li><strong>Access and parking:</strong> reasonable access to a loading zone or temporary parking space at, or immediately adjacent to, the venue for approximately 1 hour before and after the booked service period, to allow for setup and pack-down, which are provided free of charge. If suitable loading access is unavailable, Blend &amp; Brew may be unable to provide the service as quoted and may require the client to arrange reasonable alternative access.</li>
       <li><strong>Surface and space:</strong> a stable, reasonably level and suitable setup surface, with sufficient space for the cart and safe operation of the coffee service. For safety, we're unable to operate from an unsuitable location, including an unsuitable slope, unstable ground, stairs, a footpath, or an obstructed pedestrian area. Ramp or lift access is required where stairs are present.</li>
-      <li><strong>Shelter:</strong> effective shelter, such as a marquee or veranda, where the cart will be exposed to wet or windy conditions.</li>
-      <li><strong>Approvals:</strong> unless expressly agreed otherwise in writing, any venue permission, event approval, council approval, access permission or other approval required for Blend &amp; Brew to provide services at the nominated location.</li>
+      <li><strong>Shelter:</strong> please let us know whether the location has any shelter or is an exposed, outdoor location. If it is exposed, we can provide a marquee or umbrella on request.</li>
     </ul>
-    <p>If access is delayed or unavailable due to the client, venue, event organiser, security, traffic restrictions or other circumstances outside our reasonable control, the booked service period does not automatically move or extend. Any additional time needed as a result is subject to availability and may incur our standard additional hourly rate.</p>
-    <p>If we're unable to reasonably start or continue service because the required access, power, shelter, space, permissions or other venue conditions aren't available, the service may need to be delayed, modified, relocated, suspended or reduced, or the booking cancelled. Where we have attended and are ready and willing to provide the booked service, amounts already paid may not be refundable, subject to applicable law.</p>
+    <p>If access is delayed or unavailable due to the client, venue, event organiser, security, traffic restrictions or other circumstances outside our reasonable control, or if the required access, power, shelter, space, permissions or other venue conditions aren't available, the booked service period does not automatically move or extend, and the service may need to be delayed, modified, relocated, suspended or reduced, or the booking cancelled. Any additional time needed as a result is subject to availability and may incur our standard additional hourly rate. Where we have attended and are ready and willing to provide the booked service, amounts already paid may not be refundable, subject to applicable law.</p>
     <p>If you're unsure whether your venue can accommodate these requirements, please contact us before confirming your booking. We're happy to help.</p>
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>4. Weather &amp; Safety</h4>
@@ -10631,13 +10789,13 @@ function getFullAddress() {
     <p>Changes to the event location after booking are subject to Blend &amp; Brew's availability and may result in additional travel or other charges, which will be confirmed before the change is accepted.</p>
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="14.5" y1="9.5" x2="9.5" y2="14.5"/><line x1="9.5" y1="9.5" x2="14.5" y2="14.5"/></svg>6. Cancellation &amp; Date Changes</h4>
-    <p><strong>Cancellation.</strong> Bookings may be cancelled up to seven (7) days prior to the event without a cancellation fee, subject to any rights the client may have under applicable law. Any deposit or payment made will be refunded.</p>
-    <p>We understand plans can change. However, for cancellations made within seven (7) days of the scheduled event, the booking amount (including any confirmed travel fee) may be retained, as by then we have committed staff and preparation and are unlikely to be able to accept another booking for that date, subject to applicable law. This applies whatever the reason for cancellation, including events being postponed or moved by the client or venue.</p>
+    <p><strong>Cancellation.</strong> Bookings may be cancelled up to fourteen (14) days prior to the event without a cancellation fee, and any deposit or payment made will be refunded, subject to any rights the client may have under applicable law.</p>
+    <p>We understand plans can change. However, for cancellations made within fourteen (14) days of the scheduled event, the deposit is retained, and for cancellations made within forty-eight (48) hours of the scheduled event, the full booking amount (including any confirmed travel fee) is payable and may be retained. By then we have committed staff and preparation and are unlikely to be able to accept another booking for that date, subject to applicable law. This applies whatever the reason for cancellation, including events being postponed or moved by the client or venue.</p>
     <p><strong>Date changes and postponement.</strong> Requests to change the event date are treated as a cancellation of the original booking and the creation of a new booking, unless otherwise agreed in writing, and are subject to Blend &amp; Brew's availability. At our discretion, we will do our best to accommodate unforeseen changes in circumstances with a one-time goodwill transfer. Any additional costs resulting from a change of date will be confirmed before the change is accepted.</p>
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg>7. Food &amp; Dietary Requirements</h4>
     <p><strong>Milk.</strong> Every coffee is available with your choice of full cream, skim, lactose free, soy, oat or almond milk at no extra charge, subject to availability.</p>
-    <p><strong>Allergies and dietary requirements.</strong> Please notify Blend &amp; Brew of any allergies or dietary requirements before the event. While we take reasonable precautions to avoid cross-contact, our mobile setup handles multiple milk and food products and we cannot guarantee an allergen-free environment.</p>
+    <p><strong>Allergies and dietary requirements.</strong> While we take reasonable precautions to avoid cross-contact, our mobile setup handles dairy, soy, nut-based and other milks, syrups and food products, and we cannot guarantee an allergen-free environment. Blend &amp; Brew is a mobile coffee service, and it is reasonably foreseeable that our drinks and equipment come into contact with milk and other common allergens. Guests with allergies or dietary requirements accept this inherent risk and consume our products at their own risk, to the extent permitted by law, including the Australian Consumer Law.</p>
     <p><strong>Substitutions.</strong> We may substitute a particular ingredient or menu item where reasonably necessary due to supplier availability, product discontinuation, equipment limitations or other circumstances outside our reasonable control. Where possible, a comparable alternative will be offered.</p>
 
     <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>8. Equipment &amp; Circumstances Beyond Our Control</h4>
@@ -10697,6 +10855,7 @@ function getFullAddress() {
   line-height:1.6;
   color:var(--cream-dim);
 }
+.tc-modal-body .faq-item p a.faq-jump-link{color:var(--brass-bright);text-decoration:underline;text-underline-offset:3px;font-weight:600;}
 </style>
 <div class="tc-modal-overlay" id="faqModalOverlay">
   <div class="tc-modal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
@@ -10710,15 +10869,15 @@ function getFullAddress() {
       <div class="faq-list">
         <details class="faq-item">
           <summary>What events do you do?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p>We love a good event! Weddings, work events, parties, markets and festivals all over Western and Greater Sydney.</p>
+          <p>Weddings, work events, parties, markets and festivals all over Western and Greater Sydney.</p>
         </details>
         <details class="faq-item">
           <summary>What's included in a package?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p>Two certified baristas and our self-contained coffee cart, all set up on site at your event.</p>
+          <p>Two certified baristas, our self-contained coffee cart, and setup and pack-down at your event. Alternative milks and syrups are included too.</p>
         </details>
         <details class="faq-item">
           <summary>How many coffees should I book?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p>Here's a rough guide: 25 coffees suits about 20 guests, 100 coffees about 80 guests, and 200 coffees about 160 guests. Packages run from 25 to 200 coffees, and the calculator in the Packages section shows the price for your crowd.</p>
+          <p>Here's a rough guide: 25 coffees suits about 20 guests, 100 coffees about 80 guests, and 200 coffees about 160 guests. Packages run from 25 to 200 coffees. The easiest way to work out your number is our <a href="#packages" class="faq-jump-link">package calculator</a>: drag the slider to match the size of your event (or switch between Coffees and Guests) and the price updates straight away. Tap the link to jump straight to it.</p>
         </details>
         <details class="faq-item">
           <summary>What can my guests order?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -10734,7 +10893,7 @@ function getFullAddress() {
         </details>
         <details class="faq-item">
           <summary>What if it rains or gets windy?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p>We can work outdoors, but if it's wet or windy we'll need some cover, like a marquee or veranda, plus a power point nearby. Let us know your setup when you book and we'll help you plan around it.</p>
+          <p>We can work outdoors, but if it's wet or windy we'll need some cover, plus a power point nearby. Let us know whether your location is sheltered or exposed when you book, and we can provide a marquee or umbrella on request.</p>
         </details>
         <details class="faq-item">
           <summary>Do you have dairy-free or alternative milks?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -10742,11 +10901,11 @@ function getFullAddress() {
         </details>
         <details class="faq-item">
           <summary>What if we need more coffees than our package includes?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p>No worries. We'll let you know when your package reaches its coffee limit, and it's up to you whether we keep going. Any extra coffees are paid for by the host rather than your guests, at a price we'll agree with you, and invoiced on the day.</p>
+          <p>No worries. We'll let you know when your package reaches its coffee limit, and it's up to you whether we keep going. Any extra coffees are paid for by the host on the spot, or guests can pay individually at $5 for a small, $6.50 for a regular and $8 for an iced drink.</p>
         </details>
         <details class="faq-item">
           <summary>Can we extend service on the day?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-          <p>We know plans can change on the day, so just have a chat with us. If we're free, we'll happily stay on and keep the coffees flowing, though we can't promise it. Any extra time is charged at our standard hourly rate, which we'll confirm with you before it starts. Just like extra coffees, it's paid for by the host and invoiced on the day.</p>
+          <p>We know plans can change on the day, so just have a chat with us. If we're free, we'll happily stay on and keep the coffees flowing, though we can't promise it. Any extra time is charged at our standard hourly rate, which we'll confirm with you before it starts. Just like extra coffees, it's paid for by the host on the spot.</p>
         </details>
         <details class="faq-item">
           <summary>Is there a travel fee?<svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -10830,6 +10989,22 @@ document.addEventListener("DOMContentLoaded", () => {
         anim.cancel(); if (fade) fade.cancel();
         d._anim = null; d._fade = null;
       };
+    });
+  });
+});
+</script>
+
+<!-- FAQ: LINK TO PACKAGE CALCULATOR -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('.faq-jump-link').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const o = document.getElementById('faqModalOverlay');
+      if (o) o.classList.remove('show');
+      document.body.style.overflow = '';
+      const t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     });
   });
 });
@@ -11423,7 +11598,7 @@ sheetPayload.append("postcode", document.getElementById("postcode").value);
     confirmText.innerHTML =
       `Thanks, <strong style="color:var(--brass);">${firstNameSafe}</strong>! Your request for <strong style="color:var(--brass);">${prettyDate}</strong> has been sent.` +
       `<br><br>We'll confirm by email as soon as possible!` +
-      `<br><br>If you don't hear from us soon, please email us directly at <strong>blendandbrew@hotmail.com.au</strong> to confirm your date.`;
+      `<br><br>If you don't hear from us soon, please email us directly at <strong>blendandbrew@hotmail.com</strong> to confirm your date.`;
 
     // Lock the right column to its current (form-visible) height before
     // swapping to the confirmation message — otherwise the much shorter
@@ -11446,7 +11621,7 @@ sheetPayload.append("postcode", document.getElementById("postcode").value);
     console.error(err);
 
     const reason = (err && err.message) ? err.message : "an unknown error occurred";
-    alert(`We couldn't send your booking: ${reason}\n\nPlease try again, or email us directly at blendandbrew@hotmail.com.au.`);
+    alert(`We couldn't send your booking: ${reason}\n\nPlease try again, or email us directly at blendandbrew@hotmail.com.`);
 
     if (typeof window.updateBottomActionButton === 'function') {
       window.updateBottomActionButton();
